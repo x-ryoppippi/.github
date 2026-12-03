@@ -41,7 +41,7 @@ function label(box: Box, text: string, theme: Theme) {
 	return `<text x="${box.x + PAD}" y="${box.y + PAD + 10}" class="label" fill="${palette[theme].label}">${text.toUpperCase()}</text>`;
 }
 
-function logoTile(box: Box, opts: { label: string; logo: string; href: string }, theme: Theme) {
+function logoTile(box: Box, opts: { label: string; logo: string }, theme: Theme) {
 	const logo = viewBoxSize(opts.logo);
 	const areaWidth = Math.min(box.width - PAD * 2, MAX_LOGO_WIDTH);
 	const areaHeight = box.height - PAD * 2 - LABEL_HEIGHT;
@@ -50,7 +50,7 @@ function logoTile(box: Box, opts: { label: string; logo: string; href: string },
 	const height = logo.height * scale;
 	const x = box.x + (box.width - width) / 2;
 	const y = box.y + PAD + LABEL_HEIGHT + (areaHeight - height) / 2;
-	return `<a href="${opts.href}" target="_blank">${tile(box, theme)}${label(box, opts.label, theme)}<image x="${x}" y="${y}" width="${width}" height="${height}" href="${dataUri(opts.logo)}"/></a>`;
+	return `${tile(box, theme)}${label(box, opts.label, theme)}<image x="${x}" y="${y}" width="${width}" height="${height}" href="${dataUri(opts.logo)}"/>`;
 }
 
 function render(theme: Theme, logos: { coderabbit: string; blacksmith: string }, sponsors: string) {
@@ -71,20 +71,18 @@ function render(theme: Theme, logos: { coderabbit: string; blacksmith: string },
 	const body = [
 		logoTile(
 			{ x: 0, y: 0, width: columnWidth, height: LOGO_ROW_HEIGHT },
-			{ label: 'Major Sponsor', logo: logos.coderabbit, href: 'https://coderabbit.link/ryoppippi' },
+			{ label: 'Major Sponsor', logo: logos.coderabbit },
 			theme,
 		),
 		logoTile(
 			{ x: columnWidth + GAP, y: 0, width: columnWidth, height: LOGO_ROW_HEIGHT },
-			{ label: 'Infrastructure Sponsor', logo: logos.blacksmith, href: 'https://blacksmith.sh' },
+			{ label: 'Infrastructure Sponsor', logo: logos.blacksmith },
 			theme,
 		),
-		`<a href="https://github.com/sponsors/ryoppippi" target="_blank">`,
 		tile(sponsorsBox, theme),
 		label(sponsorsBox, 'GitHub Sponsors', theme),
 		`<text x="${WIDTH - PAD}" y="${sponsorsBox.y + PAD + 10}" text-anchor="end" class="label" fill="${c.accent}">♥ GITHUB.COM/SPONSORS/RYOPPIPPI</text>`,
 		`<image x="${(WIDTH - sponsorsWidth) / 2}" y="${sponsorsBox.y + PAD + LABEL_HEIGHT}" width="${sponsorsWidth}" height="${sponsorsHeight}" href="${dataUri(sponsors)}"/>`,
-		`</a>`,
 	].join('\n');
 
 	return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${height}" width="${WIDTH}" height="${height}">
