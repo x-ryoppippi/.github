@@ -5,10 +5,10 @@
 ## Sponsors
 
 <p align="center">
-    <a href="https://blacksmith.sh">
+    <a href="https://github.com/sponsors/ryoppippi">
         <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="./blacksmith-logo-dark.svg">
-            <img src="./blacksmith-logo.svg" alt="CI powered by Blacksmith" width="320">
+            <source media="(prefers-color-scheme: dark)" srcset="../sponsors/sponsors.dark.svg">
+            <img src="../sponsors/sponsors.svg" alt="Sponsors">
         </picture>
     </a>
 </p>
