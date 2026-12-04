@@ -102,7 +102,7 @@ for (const theme of ['light', 'dark'] as const) {
 	const suffix = theme === 'dark' ? '-dark' : '';
 	const logos = {
 		coderabbit: await readFile(join(dir, `coderabbit-logo${suffix}.svg`), 'utf8'),
-		blacksmith: await readFile(join(dir, 'blacksmith-logo.svg'), 'utf8'),
+		blacksmith: await readFile(join(dir, `blacksmith-logo${suffix}.svg`), 'utf8'),
 	};
 	const name = theme === 'dark' ? 'sponsors.dark.svg' : 'sponsors.svg';
 	await writeFile(join(dir, name), render(theme, logos, sponsors));
