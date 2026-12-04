@@ -12,3 +12,9 @@
         </picture>
     </a>
 </p>
+
+<p align="center">
+    <a href="https://coderabbit.link/ryoppippi">CodeRabbit</a> ·
+    <a href="https://blacksmith.sh">Blacksmith</a> ·
+    <a href="https://github.com/sponsors/ryoppippi">Sponsor ryoppippi</a>
+</p>
